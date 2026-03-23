@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AI Document Summarizer</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='styles.css') }}" />
+</head>
+<body>
+  <main class="layout">
+    <section class="card">
+      <div class="header-row">
+        <div>
+          <h1>AI Document Summarizer</h1>
+          <p class="subtitle">
+            Paste text, choose a summary length, and generate a concise summary with takeaways.
+          </p>
+        </div>
+        <button id="themeToggle" class="theme-toggle" type="button" aria-label="Toggle dark mode">
+          Dark Mode
+        </button>
+      </div>
+
+      <label class="sr-only" for="documentInput">Document input</label>
+      <textarea
+        id="documentInput"
+        rows="14"
+        placeholder="Paste your document here..."
+      ></textarea>
+
+      <div class="input-meta">
+        <span id="charCounter">0 characters</span>
+      </div>
+
+      <div class="toolbar">
+        <select id="lengthSelect" aria-label="Summary length">
+          <option value="short">Short</option>
+          <option value="medium" selected>Medium</option>
+          <option value="long">Long</option>
+        </select>
+
+        <button id="summarizeBtn" type="button">
+          <span class="button-text">Summarize</span>
+          <span class="spinner hidden" id="spinner"></span>
+        </button>
+      </div>
+
+      <div class="meta" id="statusText">Ready</div>
+
+      <section class="result" id="resultCard">
+        <h2>Summary</h2>
+        <p id="summaryText">Your summary will appear here.</p>
+
+        <h3>Key Takeaways</h3>
+        <ul id="takeawaysList">
+          <li>Key takeaways will appear here.</li>
+        </ul>
+      </section>
+    </section>
+  </main>
+
+  <script src="{{ url_for('static', filename='app.js') }}"></script>
+</body>
+</html>
